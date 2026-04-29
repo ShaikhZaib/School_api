@@ -1,15 +1,22 @@
 const mysql = require("mysql2");
 
 const db = mysql.createConnection({
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
+  host: process.env.MYSQLHOST,
+  user: process.env.MYSQLUSER,
+  password: process.env.MYSQLPASSWORD,
+  database: process.env.MYSQL_DATABASE,
+  port: process.env.MYSQLPORT,
+  ssl: {
+    rejectUnauthorized: false,
+  },
 });
 
 db.connect((err) => {
-  if (err) throw err;
-  console.log("Connected to the database");
+  if (err) {
+    console.error("Connection failed:", err);
+  } else {
+    console.log("Connected to Railway MySQL");
+  }
 });
 
 module.exports = db;
